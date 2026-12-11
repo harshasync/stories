@@ -1510,7 +1510,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
           ],
           [
             "5",
-            "Aniket Verma",
+            "Salil Arora",
             "Middle-order finisher"
           ],
           [
@@ -1520,8 +1520,8 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
           ],
           [
             "7",
-            "Harsh Dubey",
-            "All-rounder / Left-arm spin"
+            "Shivang Kumar",
+            "Left-arm wrist spin · Middle-overs control"
           ],
           [
             "8",
@@ -1535,8 +1535,8 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
           ],
           [
             "10",
-            "T. Natarajan",
-            "Death-overs left-arm pace"
+            "Sakib Hussain",
+            "Death-overs pace (8.85 econ)"
           ],
           [
             "11",
@@ -1555,13 +1555,13 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "Variation A (Cummins Rested / Injured): Ishan Kishan takes the captaincy armband and Nathan Ellis (or Brydon Carse) replaces Cummins at No. 8. Khaleel and Malinga still bowl three overs each inside the powerplay while Ellis and Natarajan close out overs 16–20.",
+        "text": "Variation A (Cummins Rested / Injured): Ishan Kishan takes the captaincy armband and Nathan Ellis (or Brydon Carse) replaces Cummins at No. 8. Khaleel and Malinga still bowl three overs each inside the powerplay while Ellis and Sakib Hussain close out overs 16–20.",
         "startSec": 3820,
         "endSec": 3875
       },
       {
         "type": "paragraph",
-        "text": "Variation B (High-Scoring Uppal Chase): Salil Arora or M. Hemanth Reddy enters as the batting Impact Sub at No. 7, pushing Harsh Dubey to No. 8 while keeping six genuine bowling options plus Abhishek and Nitish available.",
+        "text": "Variation B (High-Scoring Uppal Chase): Aniket Verma (or Smaran Ravichandran) enters as the batting Impact Sub at No. 7, pushing Shivang Kumar to No. 8 while keeping six genuine bowling options plus Abhishek and Nitish available.",
         "startSec": 3875,
         "endSec": 3930
       },
