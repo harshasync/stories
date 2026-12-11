@@ -34,7 +34,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       "The Hidden Leak: 24 Dropped Catches & -71 Fielding Deficit",
       "The CSK & DC Trade Deals",
       "Why Khaleel Fixes the Powerplay",
-      "What Leaving Livingstone Created",
+      "What Trading Livingstone Actually Freed Up",
       "Complete 18-Player Retained Roster",
       "Injury & Workload Risk Matrix",
       "Retained Core & Exact 5 Backups Needed",
@@ -1288,13 +1288,13 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "heading",
-        "text": "What Leaving Livingstone Created",
+        "text": "What Trading Livingstone Actually Freed Up",
         "startSec": 2850,
         "endSec": 2870
       },
       {
         "type": "paragraph",
-        "text": "Every trade carries a secondary cost. Moving Liam Livingstone to CSK removes a middle-order power hitter who could bowl both off-spin and leg-spin depending on the batter at the crease, while Zeeshan Ansari’s exit reduces domestic wrist-spin depth. That leaves SRH seeking one overseas left-handed No. 6 who bowls spin and one Indian leg-spin all-rounder at the auction.",
+        "text": "Let’s be clear about the trade’s real impact: Liam Livingstone was never a regular in SRH’s 2026 XI — he played only 2 matches all season, scoring 15 runs off 25 balls (60.00 SR) and bowling 0 overs. Moving him and Jack Edwards to CSK did not break SRH’s starting combination; it cleared unused overseas bench space to land Khaleel Ahmed and Nathan Ellis, while leaving Zeeshan Ansari’s exit as the only real spin-depth loss behind Shivang Kumar and Harsh Dubey.",
         "startSec": 2870,
         "endSec": 2970
       },
