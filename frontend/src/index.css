@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: #FAF9F6;
+  --color-stone: #F3F1ED;
+  --color-stoneHover: #EAE7E0;
+  --color-borderWarm: #E6E3DC;
+  --color-navy: #0A2540;
+  --color-navyLight: #163859;
+  --color-royal: #1D63DC;
+  --color-ink: #18181B;
+  --color-muted: #68645E;
+  --color-quoteBg: #F4F2ED;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+
+  --shadow-card-subtle: 0 2px 10px -2px rgba(28, 27, 24, 0.05), 0 1px 3px -1px rgba(28, 27, 24, 0.03);
+  --shadow-dock: 0 14px 36px -6px rgba(10, 37, 64, 0.12), 0 4px 14px -2px rgba(28, 27, 24, 0.06);
+  --shadow-popover: 0 10px 28px -4px rgba(10, 37, 64, 0.14), 0 2px 8px -1px rgba(28, 27, 24, 0.06);
+}
+
+/* Custom subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(104, 100, 94, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(104, 100, 94, 0.38);
+}
+
+/* Smooth Range Scrubber Styling */
+input[type="range"].audio-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].audio-scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].audio-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #FAF9F6;
+  border: 2px solid #0A2540;
+  margin-top: -5px;
+  box-shadow: 0 1px 4px rgba(10, 37, 64, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].audio-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #ffffff;
+}
+
+input[type="range"].audio-scrubber::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #FAF9F6;
+  border: 2px solid #0A2540;
+  box-shadow: 0 1px 4px rgba(10, 37, 64, 0.25);
+  transition: transform 0.15s ease;
+}
+
+/* Audio-synced paragraph highlight transitions */
+.sync-block {
+  transition: background-color 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+}
+
+.sync-active {
+  background-color: rgba(29, 99, 220, 0.055);
+  border-radius: 10px;
+}

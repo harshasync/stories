@@ -19,8 +19,8 @@ course_res = (
     .upsert(
         {
             "slug": "business-design",
-            "title": "Business Design",
-            "subtitle": "10-Step Curriculum",
+            "title": "Gitanjali — Tagore",
+            "subtitle": "Complete 10-Chapter Edition",
             "total_steps": 10,
         },
         on_conflict="slug",

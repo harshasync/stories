@@ -4,8 +4,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 load_dotenv()
@@ -67,6 +68,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS or ["*"],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -207,3 +209,23 @@ def upsert_preferences(user_id: str, payload: PreferencesUpdate):
     existing.update(update_data)
     _MEM_PREFERENCES[user_id] = existing
     return existing
+
+
+@app.get("/api/tts")
+async def text_to_speech(
+    text: str = Query(..., min_length=1, max_length=4000),
+    voice: str = Query("en-IN-NeerjaNeural"),
+    rate: float = Query(1.0, ge=0.5, le=2.0),
+):
+    import edge_tts
+
+    pct = int(round((rate - 1.0) * 100))
+    rate_str = f"{pct:+d}%"
+    communicate = edge_tts.Communicate(text, voice=voice, rate=rate_str)
+
+    async def audio_stream():
+        async for chunk in communicate.stream():
+            if chunk["type"] == "audio":
+                yield chunk["data"]
+
+    return StreamingResponse(audio_stream(), media_type="audio/mpeg")
