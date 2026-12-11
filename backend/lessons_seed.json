@@ -1,0 +1,395 @@
+[
+  {
+    "id": 0,
+    "order_index": 0,
+    "code": "00",
+    "module_group": "BEFORE THE COURSE · NO PROGRESS REQUIRED",
+    "tag": "Before the course · 2 min read",
+    "title": "The room where design gets shelved",
+    "subtitle": "Why great craft isn’t enough when leadership is looking at the numbers.",
+    "duration_label": "2 min read",
+    "summary_duration": 88,
+    "full_duration": 154,
+    "inner_steps": [
+      "A familiar Monday morning",
+      "The Product Lead cuts in",
+      "The missing translation layer"
+    ],
+    "takeaway": "Design work rarely gets shelved because of poor craft—it gets shelved when the causal link between user experience and core business metrics remains unspoken.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "A familiar Monday morning",
+        "startSec": 0,
+        "endSec": 22
+      },
+      {
+        "type": "paragraph",
+        "text": "You’re the product designer at Company K, a fictional customer-support software company. You’ve spent three weeks researching and redesigning onboarding. Maya, your product lead, opens Monday’s review. You bring the prototype, feeling good about it.",
+        "startSec": 22,
+        "endSec": 46
+      },
+      {
+        "type": "paragraph",
+        "text": "Ten minutes in, the Product Lead cuts in:",
+        "startSec": 46,
+        "endSec": 54
+      },
+      {
+        "type": "quote",
+        "text": "“The visuals look clean, but this quarter’s goal is revenue per user. How does this help? We’re going to build the checkout funnel instead.”",
+        "speaker": "Maya, Product Lead · Monday Roadmap Review",
+        "startSec": 54,
+        "endSec": 74
+      },
+      {
+        "type": "paragraph",
+        "text": "Your prototype isn’t rejected because the hierarchy is weak or the components are inconsistent. It gets shelved because the business case never made it into the room.",
+        "startSec": 74,
+        "endSec": 88
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "order_index": 1,
+    "code": "01",
+    "module_group": "MODULE 1 · BUSINESS FUNDAMENTALS",
+    "tag": "Module 1 · Step 01",
+    "title": "Thinking Like a Business Designer",
+    "subtitle": "Connecting usability improvements directly to revenue, retention, and unit economics.",
+    "duration_label": "6 min read",
+    "summary_duration": 112,
+    "full_duration": 196,
+    "inner_steps": [
+      "From craft critiques to value chains",
+      "Tracing friction to churn and expansion",
+      "Framing design bets around leverage"
+    ],
+    "takeaway": "Treat every interface change as a commercial hypothesis that alters acquisition, activation, retention, or expansion.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "From craft critiques to value chains",
+        "startSec": 0,
+        "endSec": 36
+      },
+      {
+        "type": "paragraph",
+        "text": "When stakeholders evaluate roadmaps under tight targets, aesthetics alone rarely win budget. Business designers map how a smoother workflow reduces drop-off or speeds up time-to-value.",
+        "startSec": 36,
+        "endSec": 74
+      },
+      {
+        "type": "paragraph",
+        "text": "By tying onboarding clarity to trial-to-paid conversion, you give leadership a concrete reason to ship your work alongside revenue initiatives.",
+        "startSec": 74,
+        "endSec": 112
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "order_index": 2,
+    "code": "02",
+    "module_group": "MODULE 1 · BUSINESS FUNDAMENTALS",
+    "tag": "Module 1 · Step 02",
+    "title": "Anatomy of a SaaS Growth Engine",
+    "subtitle": "How acquisition, activation, retention, monetization, and referral compound over time.",
+    "duration_label": "5 min read",
+    "summary_duration": 96,
+    "full_duration": 168,
+    "inner_steps": [
+      "Where product experience compounds",
+      "Activation as the early retention anchor",
+      "Spotting bottlenecks before building"
+    ],
+    "takeaway": "Fixing a leaky activation or retention step often creates higher compounding value than pouring more traffic into a broken funnel.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Where product experience compounds",
+        "startSec": 0,
+        "endSec": 32
+      },
+      {
+        "type": "paragraph",
+        "text": "A SaaS engine isn’t a single funnel—it’s a loop. When new users reach their first meaningful outcome quickly, they stick around longer and invite teammates.",
+        "startSec": 32,
+        "endSec": 64
+      },
+      {
+        "type": "paragraph",
+        "text": "Pinpointing where momentum stalls helps you focus design effort on the highest-leverage stage of the customer lifecycle.",
+        "startSec": 64,
+        "endSec": 96
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "order_index": 3,
+    "code": "03",
+    "module_group": "MODULE 1 · BUSINESS FUNDAMENTALS",
+    "tag": "Module 1 · Step 03",
+    "title": "Reading Revenue & Retention Metrics",
+    "subtitle": "Making sense of ARPA, NRR, churn cohorts, and payback periods without getting lost in jargon.",
+    "duration_label": "7 min read",
+    "summary_duration": 124,
+    "full_duration": 210,
+    "inner_steps": [
+      "ARPA, gross churn, and net dollar retention",
+      "Reading cohort curves honestly",
+      "Picking one metric your design can move"
+    ],
+    "takeaway": "Choose one primary business metric per design initiative and establish a clear baseline before proposing UI solutions.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "ARPA, gross churn, and net dollar retention",
+        "startSec": 0,
+        "endSec": 42
+      },
+      {
+        "type": "paragraph",
+        "text": "Average Revenue Per Account and Net Revenue Retention show whether customers expand or shrink over time. Understanding both prevents celebrating vanity signups that churn in week two.",
+        "startSec": 42,
+        "endSec": 84
+      },
+      {
+        "type": "paragraph",
+        "text": "Pair qualitative usability findings with cohort numbers so product and finance leaders see the same reality.",
+        "startSec": 84,
+        "endSec": 124
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "order_index": 4,
+    "code": "04",
+    "module_group": "MODULE 2 · STAKEHOLDER ALIGNMENT",
+    "tag": "Module 2 · Step 04",
+    "title": "Reframing Roadmap Trade-Offs",
+    "subtitle": "Turning “we don’t have time for UX” into a shared conversation about risk and return.",
+    "duration_label": "5 min read",
+    "summary_duration": 94,
+    "full_duration": 162,
+    "inner_steps": [
+      "Why roadmaps feel like zero-sum games",
+      "Surfacing hidden rework and support load",
+      "Proposing scoped, high-impact slices"
+    ],
+    "takeaway": "Instead of defending a full redesign all at once, offer a phased slice that captures early commercial value.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Why roadmaps feel like zero-sum games",
+        "startSec": 0,
+        "endSec": 32
+      },
+      {
+        "type": "paragraph",
+        "text": "Product leads weigh quarterly targets against engineering capacity. When design feels like an open-ended detour, it loses out to clearly scoped revenue features.",
+        "startSec": 32,
+        "endSec": 64
+      },
+      {
+        "type": "paragraph",
+        "text": "Showing how a focused workflow fix accelerates checkout or reduces ticket volume reframes the trade-off around shared goals.",
+        "startSec": 64,
+        "endSec": 94
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "order_index": 5,
+    "code": "05",
+    "module_group": "MODULE 2 · STAKEHOLDER ALIGNMENT",
+    "tag": "Module 2 · Step 05",
+    "title": "Mapping Incentives Across Teams",
+    "subtitle": "Understanding what Product, Sales, Support, and Finance are measured on each quarter.",
+    "duration_label": "6 min read",
+    "summary_duration": 108,
+    "full_duration": 185,
+    "inner_steps": [
+      "What Product, Sales, and Support optimize for",
+      "Spotting competing quarterly incentives",
+      "Building allies before the review meeting"
+    ],
+    "takeaway": "Great design alignment starts before the review meeting by addressing what each partner is accountable for delivering.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "What Product, Sales, and Support optimize for",
+        "startSec": 0,
+        "endSec": 36
+      },
+      {
+        "type": "paragraph",
+        "text": "Support cares about ticket volume and resolution time; Sales cares about deal velocity and expansion; Product cares about adoption and targets.",
+        "startSec": 36,
+        "endSec": 72
+      },
+      {
+        "type": "paragraph",
+        "text": "Connecting your design research to those existing incentives turns skeptical stakeholders into active sponsors.",
+        "startSec": 72,
+        "endSec": 108
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "order_index": 6,
+    "code": "06",
+    "module_group": "MODULE 2 · STAKEHOLDER ALIGNMENT",
+    "tag": "Module 2 · Step 06",
+    "title": "Running High-Trust Design Reviews",
+    "subtitle": "Structuring reviews around decisions, hypotheses, and business impact rather than pixels.",
+    "duration_label": "6 min read",
+    "summary_duration": 102,
+    "full_duration": 176,
+    "inner_steps": [
+      "Setting the agenda before showing screens",
+      "Anchoring feedback on user and business goals",
+      "Closing with clear next-step decisions"
+    ],
+    "takeaway": "State the goal, constraint, and success metric upfront so feedback stays focused on outcomes rather than personal taste.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Setting the agenda before showing screens",
+        "startSec": 0,
+        "endSec": 34
+      },
+      {
+        "type": "paragraph",
+        "text": "Opening a critique with the problem statement and target metric prevents premature debates over button colors or spacing.",
+        "startSec": 34,
+        "endSec": 68
+      },
+      {
+        "type": "paragraph",
+        "text": "End every review by summarizing what was decided, what remains open, and how you will validate the next iteration.",
+        "startSec": 68,
+        "endSec": 102
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "order_index": 7,
+    "code": "07",
+    "module_group": "MODULE 3 · COMMERCIAL STRATEGY",
+    "tag": "Module 3 · Step 07",
+    "title": "Designing for Monetization & Pricing",
+    "subtitle": "Aligning packaging, paywalls, and upgrade moments with genuine customer value.",
+    "duration_label": "7 min read",
+    "summary_duration": 118,
+    "full_duration": 204,
+    "inner_steps": [
+      "Value metrics vs. arbitrary feature gates",
+      "Timing upgrade prompts naturally",
+      "Protecting trust during conversion moments"
+    ],
+    "takeaway": "Monetization feels fair when users upgrade right as they experience expanded workflow value—never when blocked mid-task.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Value metrics vs. arbitrary feature gates",
+        "startSec": 0,
+        "endSec": 40
+      },
+      {
+        "type": "paragraph",
+        "text": "Effective pricing mirrors how customers grow. Locking essential clarity behind paywalls creates friction, while clear tier progression supports natural expansion.",
+        "startSec": 40,
+        "endSec": 80
+      },
+      {
+        "type": "paragraph",
+        "text": "Test upgrade copy and entry points with real user journeys so conversion lifts don’t erode long-term trust.",
+        "startSec": 80,
+        "endSec": 118
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "order_index": 8,
+    "code": "08",
+    "module_group": "MODULE 3 · COMMERCIAL STRATEGY",
+    "tag": "Module 3 · Step 08",
+    "title": "Building a One-Page Design Business Case",
+    "subtitle": "A concise narrative structure for pitching design investments to leadership.",
+    "duration_label": "6 min read",
+    "summary_duration": 106,
+    "full_duration": 182,
+    "inner_steps": [
+      "The four parts of a crisp one-pager",
+      "Quantifying cost of inaction and opportunity",
+      "Defining guardrails and post-launch checks"
+    ],
+    "takeaway": "A clear one-page business case gives busy executives everything they need to say yes with confidence.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "The four parts of a crisp one-pager",
+        "startSec": 0,
+        "endSec": 36
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the memo tight: current bottleneck, proposed solution, expected business impact, and how you will measure success after launch.",
+        "startSec": 36,
+        "endSec": 72
+      },
+      {
+        "type": "paragraph",
+        "text": "Pairing visual flows with concise numbers makes it effortless for leads to champion your work internally.",
+        "startSec": 72,
+        "endSec": 106
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "order_index": 9,
+    "code": "09",
+    "module_group": "MODULE 3 · COMMERCIAL STRATEGY",
+    "tag": "Module 3 · Step 09",
+    "title": "Speaking the CFO’s Language",
+    "subtitle": "Communicating ROI, payback, and durable customer value with executive clarity.",
+    "duration_label": "7 min read",
+    "summary_duration": 120,
+    "full_duration": 215,
+    "inner_steps": [
+      "Translating UX wins into financial impact",
+      "Avoiding short-term metric manipulation",
+      "Becoming a trusted strategic partner"
+    ],
+    "takeaway": "Speak in durable customer value and measurable business outcomes, and design becomes an engine of growth rather than an overhead cost.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Translating UX wins into financial impact",
+        "startSec": 0,
+        "endSec": 40
+      },
+      {
+        "type": "paragraph",
+        "text": "Finance leaders look for sustainable returns, lower churn, and efficient growth. Show how better usability reduces support overhead or lifts retention.",
+        "startSec": 40,
+        "endSec": 80
+      },
+      {
+        "type": "paragraph",
+        "text": "When you connect craft to lasting commercial health, you move from taking orders to shaping what gets built.",
+        "startSec": 80,
+        "endSec": 120
+      }
+    ]
+  }
+]
