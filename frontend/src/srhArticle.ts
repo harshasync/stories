@@ -583,7 +583,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "Pat Cummins is one of the finest T20 tactical bowlers in the world, yet his 2026 numbers reveal a stark phase divide. Across bowlers delivering at least 15 powerplay overs, Cummins was recorded at 11.47 runs per over inside overs 1–6. Once the field spread from over 7 onwards, his economy dropped sharply to 6.70 in the middle overs and 8.86 at the death.",
+        "text": "Pat Cummins is one of the finest T20 tactical bowlers in the world, yet his 2026 numbers reveal a stark phase divide. Across 15 powerplay overs, Cummins went for 11.73 runs per over inside overs 1–6 (3 wickets). Once the field spread from over 7 onwards, his economy dropped sharply to 6.78 in the middle overs (4 wickets) and 8.75 across overs 16–20.",
         "startSec": 1370,
         "endSec": 1430
       },
@@ -597,23 +597,23 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
         "bars": [
           {
             "label": "Powerplay (1–6)",
-            "value": 11.47,
+            "value": 11.73,
             "secondaryValue": 10.14,
-            "display": "11.47",
+            "display": "11.73",
             "secondaryDisplay": "10.14"
           },
           {
             "label": "Middle (7–15)",
-            "value": 6.7,
+            "value": 6.78,
             "secondaryValue": 10.14,
-            "display": "6.70",
+            "display": "6.78",
             "secondaryDisplay": "10.14"
           },
           {
-            "label": "Death (16–20)",
-            "value": 8.86,
+            "label": "Overs 16–20",
+            "value": 8.75,
             "secondaryValue": 10.14,
-            "display": "8.86",
+            "display": "8.75",
             "secondaryDisplay": "10.14"
           }
         ],
@@ -1003,7 +1003,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "Eshan Malinga had an outstanding campaign overall — 20 wickets in 15 matches at 9.33, including 4/32. Yet splitting his overs by phase reveals a crucial insight: Malinga conceded 8.95 in the powerplay and 8.50 in the middle overs (taking 7 middle-over wickets), whereas his death economy rose to 10.65. He is a middle-and-early strike weapon, not an automatic 19th-over bowler.",
+        "text": "Eshan Malinga had an outstanding campaign overall — 20 wickets in 15 matches at 9.33, including 4/32. Yet splitting his overs by phase reveals a crucial insight: Malinga conceded 8.95 in the powerplay (5 wkts) and 8.50 in the middle overs (7 wkts), whereas his death economy rose to 10.71 despite picking up 8 wickets there. He is at his deadliest when maximizing early and middle spells alongside a specialist death closer.",
         "startSec": 1825,
         "endSec": 1895
       },
@@ -1021,7 +1021,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "SRH bowled spin for only 23% of their total overs (taking 18 wickets vs 72 by pace). Shivang Kumar shouldered 36 middle-over overs, claiming 7 wickets at a tidy 9.08 economy. Harsh Dubey contributed 8 wickets in 8 appearances (22 overs at ~10.36), while Krains Fuletra and Abhishek Sharma provided left-arm orthodox depth.",
+        "text": "SRH bowled spin for only ~23% of their total overs (taking 18 wickets vs 72 by pace). Left-arm wrist-spinner Shivang Kumar shouldered 39.0 overs for 9 wickets at 9.62 overall (including 35 middle overs for 7 wickets at 8.97 economy). Harsh Dubey added 8 wickets across 22.0 overs (10.36 econ, highlighted by 5 death wickets at 8.40), Travis Head grabbed 1/7 in a lone over, Abhishek Sharma bowled 4.5 quiet overs (0 wkts), and uncapped spinner Krains Fuletra awaited an IPL debut.",
         "startSec": 1985,
         "endSec": 2070
       },
@@ -1122,14 +1122,14 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
             "602 / 40.13 / 182.42",
             "187 (104b · 179.8 SR)",
             "181.5 SR (415 Mid+Death)",
-            "415 combined Mid+Death (226b · 183.6 SR)"
+            "Included in 415 Mid+Death (226b · 183.6 SR)"
           ],
           [
             "Abhishek Sharma",
             "563 / 40.21 / 204.73",
             "369 (172b · 214.5 SR)",
             "194 Mid+Death (103b · 188.3 SR)",
-            "—"
+            "Included in Mid+Death"
           ],
           [
             "Travis Head (Rel.)",
@@ -1142,7 +1142,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
             "Nitish Kumar Reddy",
             "302 / 30.20 / 171.60",
             "166 PP+Mid (113b · 146.9 SR)",
-            "166 PP+Mid (113b)",
+            "Included in PP+Mid above",
             "136 (63b · 215.9 SR)"
           ],
           [
@@ -1181,18 +1181,18 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
         "rows": [
           [
             "Abhishek Sharma",
-            "High-pace new-ball seam & lateral bounce (e.g. Jofra Archer) when hitting early aerials",
-            "Deceived by flight/wider lines from tight wrist-spin; improved by giving himself room early"
+            "High-pace new-ball seam & steep lateral bounce cramping early aerial drives",
+            "Deceived by flight & wider lines from wrist-spin; sharper when creating room early"
           ],
           [
             "Ishan Kishan",
-            "Sharp short-pitched bumper traps & wide-line slower-ball variations caught in circle/behind",
-            "Stump-to-stump sharp turn when pinned down on slower surfaces"
+            "Sharp short-pitched bumper traps & wide-line slower-ball variations caught in ring/behind",
+            "Stump-to-stump sharp turn when pinned down on gripping surfaces"
           ],
           [
             "Heinrich Klaasen",
-            "Wide death yorkers & pace-off boundary catches (e.g. Rovman Powell catch) forcing acceleration",
-            "Dominates finger-spin; vulnerable to left-arm wrist-spin & tight angled-in lines into pads (LBW)"
+            "Wide death yorkers & pace-off cutters forcing deep boundary catches under pressure",
+            "Dominates finger-spin; vulnerable to left-arm wrist-spin & tight angled-in lines (LBW)"
           ]
         ],
         "startSec": 2290,
@@ -1270,7 +1270,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "Going the other way, Liam Livingstone and Jack Edwards joined CSK, Harshal Patel moved to Gujarat Titans, and young wrist-spinner Zeeshan Ansari moved to Delhi Capitals. It was an unambiguous statement of intent: SRH traded overseas batting luxury and raw spin depth for battle-tested IPL pace across all three phases.",
+        "text": "Going the other way, Liam Livingstone and Jack Edwards joined CSK, Harshal Patel moved to Gujarat Titans, and young wrist-spinner Zeeshan Ansari moved to Delhi Capitals. It was an unambiguous statement of intent: SRH traded unused overseas bench depth and fringe spin cover for battle-tested IPL pace across all three phases.",
         "startSec": 2695,
         "endSec": 2760
       },
@@ -1413,7 +1413,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
             "1 backup for Heinrich Klaasen (middle-order anchor + off-spin)"
           ],
           [
-            "Manvanth Kumar / Aryan Pandey",
+            "Manvanth Kumar / Aryan Pandey / M. Hemanth Reddy",
             "₹30 Lakh",
             "1 Indian seam all-rounder backup for Nitish Kumar Reddy (NKR)"
           ],
@@ -1468,7 +1468,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "The 5-Backup Checklist: 1 for Abhishek/Ishan (Indian top-order cover), 1 for Nitish Kumar Reddy (Manvanth Kumar / Aryan Pandey / M. Hemanth Reddy), 1 for Heinrich Klaasen (Michael Bracewell), 1 for Khaleel/Natarajan (Chetan Sakariya or Abhilash Shetty), and 1 for Shivang/Harsh Dubey (Khilan Patel or Yeswanth M) — while Pat Cummins needs zero auction backup because Nathan Ellis and Brydon Carse are already retained.",
+        "text": "With ₹40.15 crore and 7 slots open (3 overseas), discipline means locking the 5 targeted backups first without blowing ₹15+ crore on redundant stars: 1 Indian top-order cover for Abhishek/Ishan, 1 Indian seam all-rounder for Nitish Kumar Reddy (Manvanth Kumar / Aryan Pandey / M. Hemanth Reddy), 1 overseas No. 6/Klaasen cover (Michael Bracewell at ₹2.00 Cr base), 1 domestic left-arm pacer behind Khaleel/Natarajan (Chetan Sakariya or Abhilash Shetty), and 1 domestic spinner behind Shivang/Harsh Dubey (Khilan Patel or Yeswanth M) — leaving room for 2 opportunistic depth picks while spending ₹0 extra on Cummins cover because Nathan Ellis and Brydon Carse are already retained.",
         "startSec": 3655,
         "endSec": 3690
       },
@@ -1573,7 +1573,7 @@ export const SRH_IPL_ARTICLE_LESSONS: Lesson[] = [
       },
       {
         "type": "paragraph",
-        "text": "1. Buying an overseas opener purely to replace Head’s name. 2. Adding another pure overseas fast bowler without a clear role. 3. Confusing wicketkeeping backup with Klaasen’s middle-order runs. 4. Using Malinga at the death (10.65 econ) when he thrives upfront (8.95). 5. Leaving Nitish without Indian all-rounder cover (Manvanth Kumar / Aryan Pandey / M. Hemanth Reddy). 6. Overspending on an overseas spinner instead of backing Harsh Dubey, Shivang Kumar, Krains Fuletra, and domestic cover like Khilan Patel or Yeswanth M.",
+        "text": "1. Buying an overseas opener purely to replace Head’s name. 2. Adding another pure overseas fast bowler without a clear role. 3. Confusing wicketkeeping backup with Klaasen’s middle-order runs. 4. Overusing Malinga at the death (10.71 econ) instead of keeping Sakib Hussain (8.85) & Nathan Ellis for overs 17–20 while Malinga dominates PP (8.95) and Middle overs (8.50). 5. Leaving Nitish without Indian all-rounder cover (Manvanth Kumar / Aryan Pandey / M. Hemanth Reddy). 6. Overspending on an overseas spinner instead of backing Shivang Kumar, Harsh Dubey, Krains Fuletra, and domestic cover like Khilan Patel or Yeswanth M.",
         "startSec": 3950,
         "endSec": 4010
       },
