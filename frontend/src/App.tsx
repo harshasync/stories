@@ -31,25 +31,66 @@ const CATEGORY_MAP: Record<
   personal: "Personal",
 };
 
-function getLockedCategoryFromUrl():
-  | "Technology"
-  | "Cricket"
-  | "History"
-  | "Personal"
-  | null {
+const LOCAL_ARTICLE_CATEGORIES: Record<
+  string,
+  "Technology" | "Cricket" | "History" | "Personal"
+> = {
+  "srh-ipl-2026-2027": "Cricket",
+  "who-next-australia-cricket": "Cricket",
+  "gitanjali-tagore": "History",
+  default: "History",
+};
+
+function isLocalCricketArticle(slug: string | null | undefined): boolean {
+  return slug === "srh-ipl-2026-2027" || slug === "who-next-australia-cricket";
+}
+
+function getInitialRouteFromUrl(): {
+  lockedCategory: "Technology" | "Cricket" | "History" | "Personal" | null;
+  articleSlug: string | null;
+} {
   const envCat = (import.meta.env.VITE_CATEGORY as string | undefined)
     ?.trim()
     .toLowerCase();
-  if (envCat && CATEGORY_MAP[envCat]) return CATEGORY_MAP[envCat];
-  if (typeof window === "undefined") return null;
+  let lockedCategory: "Technology" | "Cricket" | "History" | "Personal" | null =
+    envCat && CATEGORY_MAP[envCat] ? CATEGORY_MAP[envCat] : null;
+
+  if (typeof window === "undefined") {
+    return { lockedCategory, articleSlug: null };
+  }
+
   const params = new URLSearchParams(window.location.search);
   const qCat = params.get("category")?.trim().toLowerCase();
-  if (qCat && CATEGORY_MAP[qCat]) return CATEGORY_MAP[qCat];
-  const pathSeg = window.location.pathname
+  if (!lockedCategory && qCat && CATEGORY_MAP[qCat]) {
+    lockedCategory = CATEGORY_MAP[qCat];
+  }
+
+  const segments = window.location.pathname
     .replace(/^\/+|\/+$/g, "")
-    .toLowerCase();
-  if (pathSeg && CATEGORY_MAP[pathSeg]) return CATEGORY_MAP[pathSeg];
-  return null;
+    .split("/")
+    .filter(Boolean);
+  const firstSeg = segments[0]?.toLowerCase();
+  if (!lockedCategory && firstSeg && CATEGORY_MAP[firstSeg]) {
+    lockedCategory = CATEGORY_MAP[firstSeg];
+  }
+
+  let articleSlug = params.get("article")?.trim() || null;
+  if (!articleSlug && segments.length >= 2) {
+    articleSlug = decodeURIComponent(segments[1]);
+  } else if (
+    !articleSlug &&
+    segments.length === 1 &&
+    firstSeg &&
+    !CATEGORY_MAP[firstSeg]
+  ) {
+    articleSlug = decodeURIComponent(segments[0]);
+  }
+
+  if (!lockedCategory && isLocalCricketArticle(articleSlug)) {
+    lockedCategory = "Cricket";
+  }
+
+  return { lockedCategory, articleSlug };
 }
 
 const VOICE_OPTIONS = [
@@ -304,15 +345,16 @@ function getBlockTiming(block: LessonBlock): { start: number; end: number } {
 }
 
 export default function App() {
+  const initialRoute = useMemo(() => getInitialRouteFromUrl(), []);
+  const initialArticleParam = initialRoute.articleSlug;
+  const lockedCategory = initialRoute.lockedCategory;
+
   const [course, setCourse] = useState<Course | null>(null);
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+    () => !(lockedCategory === "Cricket" || isLocalCricketArticle(initialArticleParam))
+  );
   const [error, setError] = useState<string | null>(null);
-
-  const initialArticleParam = useMemo(() => {
-    if (typeof window === "undefined") return null;
-    return new URLSearchParams(window.location.search).get("article");
-  }, []);
 
   const [currentLessonIdx, setCurrentLessonIdx] = useState(0);
   const [activeArticleId, setActiveArticleId] = useState<string>(
@@ -326,10 +368,9 @@ export default function App() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [librarySearch, setLibrarySearch] = useState("");
-  const lockedCategory = useMemo(() => getLockedCategoryFromUrl(), []);
   const [libraryFilter, setLibraryFilter] = useState<
     "all" | "Technology" | "Cricket" | "History" | "Personal"
-  >(() => getLockedCategoryFromUrl() ?? "Cricket");
+  >(() => lockedCategory ?? "Cricket");
   const [unlockedCategories, setUnlockedCategories] = useState(false);
   const [unlockModalTarget, setUnlockModalTarget] = useState<
     "Technology" | "History" | "Personal" | null
@@ -384,6 +425,22 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     async function loadAll() {
+      if (lockedCategory === "Cricket" || isLocalCricketArticle(initialArticleParam)) {
+        setLoading(false);
+        try {
+          const [progressData, prefsData] = await Promise.all([
+            fetchProgress(USER_ID),
+            fetchPreferences(USER_ID),
+          ]);
+          if (cancelled) return;
+          setCompletedLessons(new Set(progressData.completed_ids));
+          setPreferences(prefsData);
+        } catch {
+          // Local Cricket articles render cleanly without blocking on backend cold starts
+        }
+        return;
+      }
+
       try {
         setLoading(true);
         setError(null);
@@ -395,12 +452,6 @@ export default function App() {
             fetchPreferences(USER_ID),
           ]);
         if (cancelled) return;
-        if (lockedCategory === "Cricket") {
-          setLessons([]);
-          setPreferences(prefsData);
-          setLoading(false);
-          return;
-        }
         setCourse(courseData);
         setLessons(lessonsData);
         setCompletedLessons(new Set(progressData.completed_ids));
@@ -418,6 +469,24 @@ export default function App() {
     return () => {
       cancelled = true;
     };
+  }, [lockedCategory, initialArticleParam]);
+
+  // Sync browser Back/Forward navigation with URL slug
+  useEffect(() => {
+    const handlePopState = () => {
+      const next = getInitialRouteFromUrl();
+      stopSpeech();
+      setIsPlaying(false);
+      if (next.articleSlug) {
+        setActiveArticleId(next.articleSlug);
+        setCurrentLessonIdx(0);
+        setViewMode("reader");
+      } else {
+        setViewMode("dashboard");
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   // Close audio settings popover on outside click
@@ -715,11 +784,30 @@ export default function App() {
     setIsPlaying(false);
     setViewMode("dashboard");
     setMobileSidebarOpen(false);
-  }, [stopSpeech]);
+    if (typeof window !== "undefined") {
+      const dashPath = lockedCategory ? `/${lockedCategory.toLowerCase()}` : "/";
+      if (window.location.pathname + window.location.search !== dashPath) {
+        window.history.pushState({ viewMode: "dashboard" }, "", dashPath);
+      }
+    }
+  }, [stopSpeech, lockedCategory]);
 
   const openBookWithAnimation = useCallback(
     (title: string, author: string, targetIdx: number, articleId = "default") => {
       setOpeningBook({ title, author });
+      if (typeof window !== "undefined") {
+        const catSlug = (
+          LOCAL_ARTICLE_CATEGORIES[articleId] || "Cricket"
+        ).toLowerCase();
+        const targetPath = `/${catSlug}/${encodeURIComponent(articleId)}`;
+        if (window.location.pathname + window.location.search !== targetPath) {
+          window.history.pushState(
+            { viewMode: "reader", articleId },
+            "",
+            targetPath
+          );
+        }
+      }
       window.setTimeout(() => {
         setOpeningBook(null);
         setActiveArticleId(articleId);
@@ -999,22 +1087,30 @@ export default function App() {
     );
   }
 
-  if (error || !currentLesson) {
+  if (viewMode !== "dashboard" && (error || !currentLesson)) {
     return (
       <div className="flex-1 h-screen bg-alabaster flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-stone border border-borderWarm rounded-2xl p-6 text-center space-y-3">
           <p className="text-sm font-semibold text-ink">
-            Unable to load curriculum
+            Unable to load article
           </p>
           <p className="text-xs text-muted">
-            {error || "No lessons found in the database."}
+            {error || "No article sections found."}
           </p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navyLight transition-colors"
-          >
-            Retry
-          </button>
+          <div className="flex items-center justify-center gap-2 pt-1">
+            <button
+              onClick={goToDashboard}
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-borderWarm text-ink hover:bg-stoneHover transition-colors"
+            >
+              Back to Articles
+            </button>
+            <button
+              onClick={() => window.location.reload()}
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navyLight transition-colors"
+            >
+              Retry
+            </button>
+          </div>
         </div>
         {/* Unlock Protected Category Modal */}
         {unlockModalTarget && (
@@ -1084,11 +1180,6 @@ export default function App() {
       </div>
     );
   }
-
-  const nextIdx = (currentLessonIdx + 1) % lessons.length;
-  const isCurrentDone = completedLessons.has(currentLesson.id);
-  const scale =
-    activeDuration / (currentLesson.summary_duration || 1);
 
   if (viewMode === "dashboard") {
     const resumeIdx = Math.max(
@@ -1536,6 +1627,14 @@ export default function App() {
     );
   }
 
+  if (!currentLesson) return null;
+
+  const nextIdx =
+    activeLessons.length > 0 ? (currentLessonIdx + 1) % activeLessons.length : 0;
+  const isCurrentDone = completedLessons.has(currentLesson.id);
+  const scale =
+    activeDuration / (currentLesson.summary_duration || 1);
+
   return (
     <div className="bg-alabaster text-ink font-sans antialiased selection:bg-navy selection:text-white overflow-hidden h-screen w-screen flex">
       {/* Mobile Sidebar Backdrop */}
@@ -1669,7 +1768,7 @@ export default function App() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search ${lessons.length} lessons...`}
+              placeholder={`Search ${activeLessons.length} ${activeLessons.length === 1 ? "article" : "sections"}...`}
               aria-label="Search course lessons"
               className="w-full bg-alabaster/90 focus:bg-white text-[12px] text-ink placeholder:text-muted/80 pl-8 pr-7 py-1.5 rounded-lg border border-borderWarm focus:border-navy/40 focus:outline-none transition-colors"
             />
@@ -1685,7 +1784,7 @@ export default function App() {
           </div>
           {searchQuery.trim().length > 0 && (
             <div className="text-[10.5px] font-medium text-muted px-0.5">
-              Showing {filteredLessons.length} of {lessons.length} steps
+              Showing {filteredLessons.length} of {activeLessons.length} steps
             </div>
           )}
         </div>
@@ -1966,7 +2065,7 @@ export default function App() {
 
             <span className="hidden sm:inline-block text-borderWarm">|</span>
             <span className="hidden sm:inline-block text-[11.5px] font-medium text-muted tabular-nums">
-              Step {currentLessonIdx + 1} of {lessons.length}
+              Step {currentLessonIdx + 1} of {activeLessons.length}
             </span>
           </div>
 
@@ -1974,12 +2073,10 @@ export default function App() {
             {/* Share Article Link Button */}
             <button
               onClick={() => {
-                const shareCat =
-                  activeArticleId === "who-next-australia-cricket" ||
-                  activeArticleId === "srh-ipl-2026-2027"
-                    ? "cricket"
-                    : "history";
-                const shareUrl = `${window.location.origin}/${shareCat}?article=${encodeURIComponent(
+                const shareCat = (
+                  LOCAL_ARTICLE_CATEGORIES[activeArticleId] || "Cricket"
+                ).toLowerCase();
+                const shareUrl = `${window.location.origin}/${shareCat}/${encodeURIComponent(
                   activeArticleId
                 )}`;
                 navigator.clipboard?.writeText(shareUrl).catch(() => {});
@@ -2819,9 +2916,12 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold bg-navy hover:bg-navyLight text-white shadow-xs transition-all"
               >
                 <span>
-                  {currentLessonIdx === lessons.length - 1
-                    ? `Restart: ${lessons[0].title}`
-                    : `Next: ${lessons[nextIdx].title}`}
+                  {activeLessons.length > 0 &&
+                  currentLessonIdx === activeLessons.length - 1
+                    ? `Restart: ${activeLessons[0].title}`
+                    : activeLessons[nextIdx]
+                    ? `Next: ${activeLessons[nextIdx].title}`
+                    : "Back to Articles"}
                 </span>
                 <svg
                   className="w-3.5 h-3.5"
@@ -3254,7 +3354,7 @@ export default function App() {
               <div className="flex items-center justify-between py-1">
                 <span className="text-muted">Completed Lessons</span>
                 <span className="font-semibold text-navy">
-                  {completedLessons.size} / {lessons.length}
+                  {activeCompletedCount} / {activeLessons.length}
                 </span>
               </div>
               <div className="flex items-center justify-between py-1">
