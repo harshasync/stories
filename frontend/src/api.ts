@@ -65,3 +65,12 @@ export function updatePreferences(
     body: JSON.stringify(payload),
   });
 }
+
+export function unlockCategories(
+  password: string
+): Promise<{ unlocked: boolean }> {
+  return request<{ unlocked: boolean }>("/api/unlock", {
+    method: "POST",
+    body: JSON.stringify({ password }),
+  });
+}

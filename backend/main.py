@@ -1,3 +1,5 @@
+import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
@@ -211,10 +213,28 @@ def upsert_preferences(user_id: str, payload: PreferencesUpdate):
     return existing
 
 
+class UnlockRequest(BaseModel):
+    password: str
+
+
+_UNLOCK_HASH = os.getenv(
+    "CATEGORY_PASSWORD_HASH",
+    hashlib.sha256("Harsha@0137495".encode("utf-8")).hexdigest(),
+)
+
+
+@app.post("/api/unlock")
+def unlock_categories(payload: UnlockRequest):
+    candidate = hashlib.sha256(payload.password.encode("utf-8")).hexdigest()
+    if not hmac.compare_digest(candidate, _UNLOCK_HASH):
+        raise HTTPException(status_code=401, detail="Invalid password")
+    return {"unlocked": True}
+
+
 @app.get("/api/tts")
 async def text_to_speech(
     text: str = Query(..., min_length=1, max_length=4000),
-    voice: str = Query("en-IN-NeerjaNeural"),
+    voice: str = Query("en-IN-PrabhatNeural"),
     rate: float = Query(1.0, ge=0.5, le=2.0),
 ):
     import edge_tts

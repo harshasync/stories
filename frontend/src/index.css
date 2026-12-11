@@ -89,3 +89,44 @@ input[type="range"].audio-scrubber::-moz-range-thumb {
   background-color: rgba(29, 99, 220, 0.055);
   border-radius: 10px;
 }
+
+/* 3D Real Book Opening Animation */
+@keyframes bookCoverOpen {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-155deg);
+  }
+}
+
+@keyframes bookOverlayFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.book-stage {
+  perspective: 1400px;
+  animation: bookOverlayFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-cover-3d {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: bookCoverOpen 0.65s cubic-bezier(0.32, 0.72, 0, 1) 0.08s forwards;
+}
